@@ -210,7 +210,8 @@ def create_app():
     print(">> socketio registrado")
 
     # --- Asegurar CSV de catálogo en el Disk ---
-    CORE_DIR = Path(__file__).resolve().parent / "core"  # backend/core (Disk)
+    core_dir_env = os.environ.get("CORE_DIR")
+    CORE_DIR = Path(core_dir_env) if core_dir_env else (Path(__file__).resolve().parent / "core")
     CATALOG_CSV = CORE_DIR / "catalog_postgres.csv"
     if not CATALOG_CSV.exists():
         CATALOG_CSV.parent.mkdir(parents=True, exist_ok=True)
